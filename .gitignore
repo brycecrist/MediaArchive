@@ -1,0 +1,29 @@
+# .NET build artifacts
+bin/
+obj/
+
+# Node.js dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Local application configuration
+appsettings.Local.json
+
+# IDE and editor files
+.idea/
+*.user
+*.suo
+
+# Local media storage
+/media-storage/
+
+# Local databases and backups
+/backups/
+*.db
+*.sqlite

@@ -1,4 +1,4 @@
-class Media
+public class Media
 {
     public Guid                 ID { get; } = Guid.NewGuid();
     public required string      Filename { get; init; }

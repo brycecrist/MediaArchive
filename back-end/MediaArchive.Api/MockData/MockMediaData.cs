@@ -1,4 +1,4 @@
-class MockMediaData
+public class MockMediaData
 {
     public List<Media>          MediaList { get; }
 
@@ -12,7 +12,7 @@ class MockMediaData
 
         var image = new Media
         {
-            Filename = "landscape.png",
+            Filename = "landscape.jpg",
             MediaType = "image/jpeg",
             SizeBytes = 2048000,
             ImageMetadata = imageMetadata
@@ -20,9 +20,9 @@ class MockMediaData
 
         var audioMetadata = new AudioMetadata
         {
-            Duration = "3:45",
-            Bitrate = "256 kbit/s",
-            SampleRate = "48 kHz"
+            DurationSeconds = 225,
+            Bitrate = 256000,
+            SampleRate = 48000
         };
 
         var audio = new Media
@@ -37,7 +37,7 @@ class MockMediaData
         {
             Height = 1080,
             Width = 1920,
-            Duration = "4:00",
+            DurationSeconds = 240,
             Framerate = 32
         };
 

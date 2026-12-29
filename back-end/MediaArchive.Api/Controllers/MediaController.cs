@@ -4,12 +4,12 @@ namespace MediaArchive.Api.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class RetrieveMedia : ControllerBase
+public class MediaController: ControllerBase
 {
     
-    
+    static MockMediaData MediaData { get; } = new MockMediaData();
 
-    [HttpGet(Name = "GetWeatherForecast")]
+    [HttpGet(Name = "media")]
     public IEnumerable<WeatherForecast> Get()
     {
         return Enumerable.Range(1, 5).Select(index => new WeatherForecast

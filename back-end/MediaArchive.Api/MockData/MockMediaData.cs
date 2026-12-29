@@ -1,6 +1,11 @@
+using System.Collections.Immutable;
+using MediaArchive.Api.Models;
+
+namespace MediaArchive.Api.MockData;
+
 public class MockMediaData
 {
-    public List<Media>          MediaList { get; }
+    public ImmutableArray<Media> MediaList { get; }
 
     public MockMediaData()
     {
@@ -49,11 +54,6 @@ public class MockMediaData
             VideoMetadata = videoMetadata
         };
 
-        MediaList = new List<Media>
-        {
-            image,
-            audio,
-            video
-        };
+        MediaList = [image, audio, video];
     }
 } 

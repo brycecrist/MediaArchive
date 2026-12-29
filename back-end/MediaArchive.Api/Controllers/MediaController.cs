@@ -1,3 +1,7 @@
+using System.Collections.Immutable;
+using MediaArchive.Api.MockData;
+using MediaArchive.Api.Models;
+
 using Microsoft.AspNetCore.Mvc;
 
 namespace MediaArchive.Api.Controllers;
@@ -9,8 +13,8 @@ public class MediaController: ControllerBase
     
     static MockMediaData MediaData { get; } = new MockMediaData();
 
-    [HttpGet(Name = "Media Retrieval")]
-    public List<Media> Get()
+    [HttpGet]
+    public ImmutableArray<Media> Get()
     {
         return MediaData.MediaList;
     }

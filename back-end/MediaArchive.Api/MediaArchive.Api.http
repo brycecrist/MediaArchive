@@ -5,13 +5,11 @@ Accept: application/json
 
 ###
 
-@openApi = openapi/v1.json
-
-GET {{host}}/{{openApi}}
+GET {{host}}/openapi/v1.json
 
 ###
 
-@mediaId = a546bc81-91e0-42be-9915-0369ef851d0d
+@mediaId = INSERT_GUID_HERE
 
 GET {{host}}/api/media/{{mediaId}}
 Accept: application/json

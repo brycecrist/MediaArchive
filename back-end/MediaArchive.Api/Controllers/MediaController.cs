@@ -20,7 +20,7 @@ public class MediaController: ControllerBase
     }
 
     [HttpGet("{id}")]
-    public IActionResult GetById(Guid id)
+    public ActionResult<Media> GetById(Guid id)
     {
         if (id == Guid.Empty)
         {

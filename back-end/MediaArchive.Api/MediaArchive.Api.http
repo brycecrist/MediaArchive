@@ -5,7 +5,14 @@ Accept: application/json
 
 ###
 
+@openApi = openapi/v1.json
+
+GET {{host}}/{{openApi}}
+
+###
+
 @mediaId = a546bc81-91e0-42be-9915-0369ef851d0d
 
 GET {{host}}/api/media/{{mediaId}}
 Accept: application/json
+

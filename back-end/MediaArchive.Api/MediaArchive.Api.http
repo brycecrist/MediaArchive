@@ -1,0 +1,6 @@
+@MediaArchive.Api_HostAddress = http://localhost:5074
+
+GET {{MediaArchive.Api_HostAddress}}/api/media/
+Accept: application/json
+
+###

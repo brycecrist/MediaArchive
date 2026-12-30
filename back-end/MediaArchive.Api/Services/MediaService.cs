@@ -6,7 +6,7 @@ namespace MediaArchive.Api.Services;
 
 public class MediaService
 {
-    private MockMediaData _mediaData { get; init; }
+    private readonly MockMediaData _mediaData;
 
     public MediaService(MockMediaData mockMediaData)
     {

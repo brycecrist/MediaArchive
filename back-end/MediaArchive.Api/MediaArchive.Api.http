@@ -1,6 +1,11 @@
-@MediaArchive.Api_HostAddress = http://localhost:5074
+@host = http://localhost:5074
 
-GET {{MediaArchive.Api_HostAddress}}/api/media/
+GET {{host}}/api/media/
 Accept: application/json
 
 ###
+
+@mediaId = a546bc81-91e0-42be-9915-0369ef851d0d
+
+GET {{host}}/api/media/{{mediaId}}
+Accept: application/json

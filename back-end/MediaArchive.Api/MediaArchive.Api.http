@@ -13,4 +13,3 @@ GET {{host}}/openapi/v1.json
 
 GET {{host}}/api/media/{{mediaId}}
 Accept: application/json
-

@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using MediaArchive.Api.MockData;
 using MediaArchive.Api.Models;
 
 using Microsoft.AspNetCore.Mvc;
+using MediaArchive.Api.Services;
 
 namespace MediaArchive.Api.Controllers;
 
@@ -11,12 +11,18 @@ namespace MediaArchive.Api.Controllers;
 public class MediaController: ControllerBase
 {
     
-    static MockMediaData MediaData { get; } = new MockMediaData();
+    private MediaService MediaService { get; init; }
+
+    public MediaController(MediaService mediaService)
+    {
+        MediaService = mediaService;
+    }
+
 
     [HttpGet]
     public ImmutableArray<Media> GetAll()
     {
-        return MediaData.MediaList;
+        return MediaService.GetAll();
     }
 
     [HttpGet("{id}")]
@@ -27,13 +33,11 @@ public class MediaController: ControllerBase
             return BadRequest();
         }
 
-        for (int i = 0; i < MediaData.MediaList.Length; i++)
+        var media = MediaService.GetById(id);
+
+        if (media != null)
         {
-            var mediaId = MediaData.MediaList[i].Id;
-            if (mediaId == id)
-            {
-                return Ok(MediaData.MediaList[i]);
-            }
+            return media;
         }
 
         return NotFound();

@@ -6,22 +6,27 @@ namespace MediaArchive.Api.Services;
 
 public class MediaService
 {
-    public  MockMediaData MediaData { get; init; }
+    private MockMediaData _mediaData { get; init; }
 
     public MediaService(MockMediaData mockMediaData)
     {
-        MediaData = mockMediaData;
+        _mediaData = mockMediaData;
+    }
+
+    public ImmutableArray<Media> GetAll()
+    {
+        return _mediaData.MediaList;
     }
 
     public Media? GetById(Guid id)
     {
-        for (int i = 0; i < MediaData.MediaList.Length; i++)
+        for (int i = 0; i < _mediaData.MediaList.Length; i++)
         {
-            var mediaId = MediaData.MediaList[i].Id;
+            var mediaId = _mediaData.MediaList[i].Id;
 
             if (mediaId == id)
             {
-                return MediaData.MediaList[i];
+                return _mediaData.MediaList[i];
             }
         }
 

@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using MediaArchive.Api.MockData;
 using MediaArchive.Api.Models;
 
 using Microsoft.AspNetCore.Mvc;
@@ -23,7 +22,7 @@ public class MediaController: ControllerBase
     [HttpGet]
     public ImmutableArray<Media> GetAll()
     {
-        return MediaService.MediaData.MediaList;
+        return MediaService.GetAll();
     }
 
     [HttpGet("{id}")]

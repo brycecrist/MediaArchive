@@ -9,8 +9,7 @@ GET {{host}}/openapi/v1.json
 
 ###
 
-@mediaId = cd80cd4d-cdc8-4c53-b444-ff48a5f9b2f8
+@mediaId = INSERT_GUID_HERE
 
 GET {{host}}/api/media/{{mediaId}}
 Accept: application/json
-

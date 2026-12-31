@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using MediaArchive.Api.MockData;
 using MediaArchive.Api.Models;
 using MediaArchive.Api.Services;
@@ -8,12 +9,22 @@ public class MediaServiceTest
 {
     private readonly MediaService _mediaService;
     private readonly MockMediaData _mockMediaData;
-    private Dictionary<Guid, string> _uniqueGuids;
 
     public MediaServiceTest()
     {
         _mockMediaData = new MockMediaData();
         _mediaService = new MediaService(_mockMediaData);
+    }
+
+    private Dictionary<Guid, string> GetDataFromMediaList(ImmutableArray<Media> mediaList)
+    {
+        var mediaData = new Dictionary<Guid, string>();
+        foreach (var media in mediaList)
+        {
+            mediaData.Add(media.Id, media.MediaType);
+        }
+
+        return mediaData;
     }
 
     [Fact]
@@ -24,24 +35,25 @@ public class MediaServiceTest
         Assert.True(mediaList.Length == _mockMediaData.MediaList.Length);
 
         // Assert all guids are unique
-        var guids = new Dictionary<Guid, string>();
-        foreach (var media in mediaList)
-        {
-            guids.Add(media.Id, media.MediaType);
-        }
-        
-        Assert.True(guids.Distinct().Count() == guids.Count);
-        _uniqueGuids = guids;
+        var mediaData = GetDataFromMediaList(mediaList);
+        Assert.True(mediaData.Keys.Count > 0);
+        Assert.True(mediaData.Distinct().Count() == _mockMediaData.MediaList.Length);
     }
 
     [Fact]
     public void ValidateGetById()
     {
-        foreach (var guid in _uniqueGuids)
+        var mediaList = _mediaService.GetAll();
+        var mediaData = GetDataFromMediaList(mediaList);
+
+        Assert.True(mediaData.Keys.Count > 0);
+
+        foreach (var (guid, mediaType) in mediaData)
         {
-            var media = _mediaService.GetById(guid.Key);
+            var media = _mediaService.GetById(guid);
             Assert.True(media != null);
-            Assert.True(media.Id == guid.Key);
+            Assert.True(media.Id == guid);
+            Assert.True(media.MediaType == mediaType);
 
             if (media.MediaType == "image/jpeg")
             {

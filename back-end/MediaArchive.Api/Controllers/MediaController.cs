@@ -25,7 +25,7 @@ public class MediaController: ControllerBase
         return MediaService.GetAll();
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id:guid}")]
     public ActionResult<Media> GetById(Guid id)
     {
         if (id == Guid.Empty)
